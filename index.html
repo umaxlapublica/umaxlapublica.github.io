@@ -189,12 +189,67 @@
                 max-width: 100%;
             }
         }
-        .quick-links {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
+        .intro {
             max-width: 1100px;
             margin: 1.2rem auto;
+            padding: 1.5rem 1.75rem;
+            background-color: #e8f5e9;
+            border: 2px solid #1b5e20;
+            border-left-width: 8px;
+            border-radius: 0.3rem;
+            font-size: 1.3rem;
+            line-height: 1.6;
+            text-align: center;
+        }
+        .intro p {
+            margin: 0;
+        }
+        .pasos-participa {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.2rem;
+        }
+        .paso {
+            position: relative;
+            background-color: #f4faf4;
+            border: 1px solid #c8e6c9;
+            border-radius: 0.5rem;
+            padding: 1.1rem 1.25rem 1.25rem 4rem;
+        }
+        .paso-num {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            width: 2.2rem;
+            height: 2.2rem;
+            border-radius: 50%;
+            background-color: #1b5e20;
+            color: #ffeb3b;
+            font-weight: bold;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .paso h3 {
+            margin: 0 0 0.3rem 0;
+            color: #1b5e20;
+        }
+        .paso h3 i {
+            margin-right: 0.4rem;
+        }
+        .paso p {
+            margin: 0 0 0.9rem 0;
+        }
+        .paso-links {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.8rem;
+        }
+        .participa-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
         }
         .btn {
             display: inline-flex;
@@ -227,8 +282,11 @@
             color: #0d3b15;
         }
         @media (max-width: 600px) {
-            .quick-links {
+            .participa-grid {
                 grid-template-columns: 1fr;
+            }
+            .paso {
+                padding: 3.6rem 1rem 1.1rem 1rem;
             }
         }
         @media (max-width: 768px) {
@@ -310,6 +368,7 @@
         <button class="menu-toggle" onclick="toggleMenu()" aria-label="Abrir menú">☰</button>
         <div class="menu-backdrop" onclick="toggleMenu(false)"></div>
         <div class="menu-links">
+            <a href="#como-participar">¿Cómo participar?</a>
             <a href="#quienes-somos">¿Quiénes somos?</a>
             <a href="#reivindicaciones">Reivindicaciones</a>
             <a href="argumentos.html">Argumentos</a>
@@ -322,26 +381,60 @@
     </nav>
 
     <main>
-        <div class="comunicado" style="background-color: #e8f5e9; border-left: 6px solid #1b5e20; border-radius: 0.3rem; padding: 1rem 1.25rem; margin-bottom: 1.5rem;">
-            <p style="margin: 0 0 0.5rem 0;"><strong><i class="fas fa-bullhorn" style="color: #1b5e20; margin-right: 0.5rem;"></i><span class="highlight" style="text-transform: uppercase; letter-spacing: 0.05em; margin-right: 0.5rem;">Importante</span>Comunicado sobre igualdad</strong></p>
-            <p style="margin: 0 0 0.75rem 0;">Rechazamos la eliminación del Vicerrectorado de Igualdad y Política Social de la UMA y exigimos al Rector explicaciones y un compromiso real con la igualdad y la justicia social.</p>
-            <a href="documentos/comunicacion_igualdad.pdf" target="_blank" rel="noopener" class="btn"><i class="fas fa-file-pdf"></i> Leer el comunicado completo</a>
+        <div class="intro">
+            <p><strong>UMA x la Pública</strong> es la coordinadora de colectivos de estudiantes, profesorado, investigadores y personal de la Universidad de Málaga que defendemos una universidad pública, de calidad y bien financiada. Nos organizamos desde los centros y trabajamos junto a toda la comunidad educativa andaluza.</p>
         </div>
 
-        <!-- Contenedor para redes sociales -->
-        <div class="quick-links">
-            <a href="https://chat.whatsapp.com/G1Fc7oIlPHEBShv6yy7C7D?mode=ems_copy_c" target="_blank" rel="noopener" class="btn">
-                <i class="fab fa-whatsapp"></i> Grupo de difusión
-            </a>
-            <a href="https://www.instagram.com/umaxlapublica/" target="_blank" rel="noopener" class="btn">
-                <i class="fab fa-instagram"></i> Instagram
-            </a>
-            <a href="camisetas/" class="btn">
-                <i class="fas fa-shirt"></i> Camisetas
-            </a>
-        </div>
+        <section id="como-participar">
+            <h2>¿Cómo participar?</h2>
+            <div class="pasos-participa">
+                <div class="paso">
+                    <div class="paso-num">1</div>
+                    <h3><i class="fas fa-bell"></i> Síguenos</h3>
+                    <p>Únete al canal de difusión de WhatsApp y síguenos en Instagram para enterarte de todo lo que hacemos.</p>
+                    <div class="paso-links">
+                        <a href="https://chat.whatsapp.com/G1Fc7oIlPHEBShv6yy7C7D?mode=ems_copy_c" target="_blank" rel="noopener" class="btn">
+                            <i class="fab fa-whatsapp"></i> Grupo de difusión
+                        </a>
+                        <a href="https://www.instagram.com/umaxlapublica/" target="_blank" rel="noopener" class="btn">
+                            <i class="fab fa-instagram"></i> Instagram
+                        </a>
+                    </div>
+                </div>
 
+                <div class="paso">
+                    <div class="paso-num">2</div>
+                    <h3><i class="fas fa-users"></i> Involúcrate en tu centro</h3>
+                    <p>Únete al grupo de WhatsApp de tu centro para organizarnos y dar visibilidad a la problemática de la universidad.</p>
+                    <div class="participa-grid">
+                        <a href="https://chat.whatsapp.com/HT4O4EyXWKYC4SXlXj8zE5" target="_blank" rel="noopener" class="btn secondary">🎨 Bellas Artes</a>
+                        <a href="https://chat.whatsapp.com/DzfEnnEijfAHmkQmXjhtjD" target="_blank" rel="noopener" class="btn secondary">📖 Biblioteca</a>
+                        <a href="https://chat.whatsapp.com/Leo9P90m80NEomjQKDCX5E" target="_blank" rel="noopener" class="btn secondary">🔬 Ciencias</a>
+                        <a href="https://chat.whatsapp.com/EQDz6jQxvB293wURLU903g" target="_blank" rel="noopener" class="btn secondary">📻 Comunicación</a>
+                        <a href="https://chat.whatsapp.com/Lllf0gEp2L04VZRVS9BWaE" target="_blank" rel="noopener" class="btn secondary">⚖️ Derecho</a>
+                        <a href="https://chat.whatsapp.com/FkrOQwxCpFoEBM0nFQxloy" target="_blank" rel="noopener" class="btn secondary">📊 Económicas</a>
+                        <a href="https://chat.whatsapp.com/GOWfuNOlZaNEexzuhD7emd?s=cl&p=a&mlu=4&ilr=4" target="_blank" rel="noopener" class="btn secondary">📚 Educación</a>
+                        <a href="https://chat.whatsapp.com/FhZQ83IsFf26NjkHBZsQXX" target="_blank" rel="noopener" class="btn secondary">🦉 Filosofía</a>
+                        <a href="https://chat.whatsapp.com/IFkJXfRuWHv9JNGhD8ld4X" target="_blank" rel="noopener" class="btn secondary">🏭 Industriales</a>
+                        <a href="https://chat.whatsapp.com/ED2ICuIR0gh1fHJzM3uzEg" target="_blank" rel="noopener" class="btn secondary">🩺 Medicina</a>
+                        <a href="https://chat.whatsapp.com/CDbd1O375kS3YQmhwQT7rl" target="_blank" rel="noopener" class="btn secondary">🧠 Psicología, Salud y FEST</a>
+                        <a href="https://chat.whatsapp.com/ISmxc7eJMS6KtHwKUnjXBP" target="_blank" rel="noopener" class="btn secondary">💻 Teleco e Informática</a>
+                        <a href="https://chat.whatsapp.com/C5BxOLmAZlPKXWopXHV5iL" target="_blank" rel="noopener" class="btn secondary">🏛️ UNED</a>
+                    </div>
+                </div>
 
+                <div class="paso">
+                    <div class="paso-num">3</div>
+                    <h3><i class="fas fa-shirt"></i> Ponte la camiseta</h3>
+                    <p>Consigue tu camiseta verde y llévala cada <strong>miércoles</strong>: son los <strong>Miércoles Verdes</strong>, un gesto sencillo para hacer visible la defensa de la pública.</p>
+                    <div class="paso-links">
+                        <a href="camisetas/" class="btn">
+                            <i class="fas fa-shirt"></i> Pide tu camiseta
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <section id="quienes-somos">
             <h2>¿Quiénes somos?</h2>
@@ -817,29 +910,9 @@
         <!-- SECCIÓN CONTACTO Y PARTICIPA -->
         <section id="contacto">
             <h2><i class="fas fa-envelope"></i> Contacto y Participación</h2>
-            <p>¿Quieres colaborar, hacer sugerencias o ponerte en contacto con la coordinadora? Rellena el siguiente formulario:</p>
-            <form action="https://formsubmit.co/umaxlapublica@gmail.com" method="POST" style="background: #e8f5e9; border: 2px solid #1b5e20; border-radius: 0.5rem; padding: 1.5rem; max-width: 500px; margin: 0 auto 2rem auto;">
-                <!-- Asunto personalizado -->
-                <input type="hidden" name="_subject" value="Participa - Nueva sugerencia o contacto">
-                <!-- Redirección tras enviar (opcional, puedes personalizar el mensaje) -->
-                <input type="hidden" name="_next" value="https://umaxlapublica.github.io/gracias.html">
-                <div style="margin-bottom: 1rem;">
-                    <label for="nombre" style="display:block; color:#1b5e20; font-weight:bold;">Nombre:</label>
-                    <input type="text" id="nombre" name="Nombre" required style="width:100%; padding:0.5rem; border-radius:0.3rem; border:1px solid #1b5e20;">
-                </div>
-                <div style="margin-bottom: 1rem;">
-                    <label for="email" style="display:block; color:#1b5e20; font-weight:bold;">Email:</label>
-                    <input type="email" id="email" name="Email" required style="width:100%; padding:0.5rem; border-radius:0.3rem; border:1px solid #1b5e20;">
-                </div>
-                <div style="margin-bottom: 1rem;">
-                    <label for="mensaje" style="display:block; color:#1b5e20; font-weight:bold;">Sugerencias o comentarios:</label>
-                    <textarea id="mensaje" name="Mensaje" rows="4" required style="width:100%; padding:0.5rem; border-radius:0.3rem; border:1px solid #1b5e20;"></textarea>
-                </div>
-                <button type="submit" style="background:#1b5e20; color:white; border:none; border-radius:0.3rem; padding:0.7rem 1.5rem; font-weight:bold; cursor:pointer;">Enviar</button>
-            </form>
-            <div style="text-align: center;">
-                <p>También puedes escribirnos directamente a nuestro correo electrónico:</p>
-                <p><a href="mailto:umaxlapublica@gmail.com">umaxlapublica@gmail.com</a></p>
+            <div style="text-align: center; font-size: 1.15rem;">
+                <p>¿Quieres colaborar, hacer sugerencias o ponerte en contacto con la coordinadora? Escríbenos un email:</p>
+                <p><a href="mailto:umaxlapublica@gmail.com"><strong>umaxlapublica@gmail.com</strong></a></p>
                 <p>Síguenos también en Instagram:</p>
                 <p><a href="https://www.instagram.com/umaxlapublica/" target="_blank">@umaxlapublica</a></p>
             </div>
