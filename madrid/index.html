@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solidaridad con Madrid | UMA x la Pública</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <!-- Open Graph para vista previa al compartir -->
+    <meta property="og:title" content="Solidaridad con Madrid | UMA x la Pública">
+    <meta property="og:description" content="Apoyamos a las compañeras madrileñas en huelga por la educación pública. Aporta un día de salario a la caja de resistencia.">
+    <meta property="og:url" content="https://uma.porlapublica.org/madrid">
+    <meta property="og:type" content="website">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #fff;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #1b5e20;
+            color: white;
+            padding: 1.2rem 1rem;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+        .titulo-principal {
+            font-size: 2.6rem;
+            font-weight: bold;
+            letter-spacing: 0.02em;
+            text-transform: uppercase;
+            color: #ffeb3b;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        .imagen-principal {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .imagen-principal img {
+            width: 100%;
+            max-width: 760px;
+            height: auto;
+            border-radius: 0.7rem;
+        }
+        .galeria {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .galeria img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+            border: 2px solid #1b5e20;
+            box-shadow: 0 2px 8px rgba(27, 94, 32, 0.25);
+            transition: transform 0.3s ease;
+        }
+        .galeria img:hover {
+            transform: scale(1.03);
+        }
+        @media (max-width: 600px) {
+            .galeria {
+                grid-template-columns: 1fr;
+            }
+            .galeria img {
+                height: 200px;
+            }
+        }
+        header a {
+            color: #a5d6a7;
+            font-size: 0.9rem;
+            text-decoration: none;
+        }
+        header a:hover {
+            text-decoration: underline;
+        }
+        .container {
+            padding: 2rem 2rem 6rem 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .card {
+            background: #e8f5e9;
+            border: 1.5px solid #1b5e20;
+            border-radius: 0.7rem;
+            padding: 2rem 1.8rem;
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        .card h2 {
+            color: #1b5e20;
+            margin-top: 0;
+            font-size: 1.4rem;
+            text-align: center;
+        }
+        .card p {
+            font-size: 1rem;
+            margin: 1rem 0;
+        }
+        .destacado {
+            background-color: rgba(27, 94, 32, 0.12);
+            border-left: 4px solid #ffeb3b;
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin: 1.5rem 0;
+        }
+        .tabla-salarios {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        .tabla-salarios th,
+        .tabla-salarios td {
+            padding: 0.6rem 0.9rem;
+            text-align: left;
+            border-bottom: 1px solid #c8e6c9;
+        }
+        .tabla-salarios th {
+            background-color: #1b5e20;
+            color: white;
+        }
+        .tabla-salarios td.importe {
+            text-align: right;
+            font-weight: bold;
+            color: #1b5e20;
+            white-space: nowrap;
+        }
+        .tabla-salarios tr.seccion td {
+            background-color: #c8e6c9;
+            font-weight: bold;
+            color: #1b5e20;
+        }
+        .nota {
+            font-size: 0.9rem;
+            color: #33691e;
+            font-style: italic;
+        }
+        .btn-container {
+            text-align: center;
+            margin: 2rem 0 1rem 0;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #1b5e20;
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 0.5rem;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .btn:hover {
+            background-color: #2e7d32;
+        }
+        .btn i {
+            margin-right: 0.5rem;
+        }
+        .pasos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .paso {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            padding: 1.2rem;
+            border-radius: 0.7rem;
+            text-align: center;
+        }
+        .paso .numero {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #ffeb3b;
+        }
+        .paso p {
+            margin: 0.5rem 0 0 0;
+            font-size: 0.95rem;
+        }
+        @media (max-width: 768px) {
+            .titulo-principal {
+                font-size: 1.9rem;
+            }
+            .container {
+                padding: 1.5rem 1rem 6rem 1rem;
+            }
+            .card {
+                padding: 1.5rem 1rem;
+            }
+        }
+        footer {
+            background-color: #1b5e20;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+        footer a {
+            color: #a5d6a7;
+            text-decoration: none;
+        }
+        footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1 class="titulo-principal">💚 Solidaridad con Madrid 💚</h1>
+        <p style="margin: 0.5rem 0 0 0;">
+            <a href="/">← Volver al inicio</a>
+        </p>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <div class="imagen-principal">
+                <img src="uma_menos_lectivas.png" alt="UMA x la Pública, corazón verde y logo de Menos Lectivas, más calidad educativa">
+            </div>
+
+            <p>🎄 Se acerca la Navidad y, especialmente en estas fechas, desde la UMA por la Pública queremos acordarnos de nuestras compañeras madrileñas, que llevan ya más de dos meses en huelga en defensa de la educación pública ✊</p>
+
+            <p>Queremos mostrarles toda nuestra solidaridad y apoyar una lucha que también es la nuestra, contribuyendo a la caja de resistencia de <strong>Menos Lectivas</strong>. Porque son ejemplo e inspiración para nosotras 💚</p>
+
+            <p>Pero, sobre todo, lo hacemos desde el convencimiento de que el <strong>apoyo mutuo</strong> es fundamental para sostener esta y cualquier otra lucha. Porque hoy son ellas, pero mañana podríamos ser nosotras 🤝</p>
+
+            <div class="destacado">
+                <p style="margin: 0;">Por eso, animamos a todas nuestras compañeras a aportar <strong>un día de sueldo</strong> (ese que no nos descontaron cuando hicimos huelga el 11N) o, en su defecto, lo que cada una pueda aportar según sus posibilidades y condiciones.</p>
+            </div>
+
+            <h3 style="color: #1b5e20;">Según nuestros cálculos, un día de salario neto equivale a:</h3>
+
+            <table class="tabla-salarios">
+                <thead>
+                    <tr>
+                        <th>Categoría</th>
+                        <th>Importe por día</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="seccion"><td colspan="2">PDI</td></tr>
+                    <tr><td>Catedráticos</td><td class="importe">120 €</td></tr>
+                    <tr><td>Titulares y contratados doctores</td><td class="importe">100 €</td></tr>
+                    <tr><td>Ayudantes doctores</td><td class="importe">80 €</td></tr>
+                    <tr><td>Predoctorales y sustitutos</td><td class="importe">50 €</td></tr>
+                    <tr class="seccion"><td colspan="2">PTGAS</td></tr>
+                    <tr><td>Técnicos superiores y jefaturas (A1 y laboral grupo I)</td><td class="importe">100 €</td></tr>
+                    <tr><td>Gestión y titulados de grado medio (A2 y grupo II)</td><td class="importe">85 €</td></tr>
+                    <tr><td>Administrativos y técnicos especialistas (C1 y grupo III)</td><td class="importe">70 €</td></tr>
+                    <tr><td>Auxiliares (C2 y grupo IV)</td><td class="importe">60 €</td></tr>
+                </tbody>
+            </table>
+            <p class="nota">Valores orientativos en euros netos por día natural. Entendemos que la situación de cada persona es diversa, así que cada una puede aportar más o menos que estas cantidades.</p>
+
+            <p>Porque la solidaridad también se demuestra con hechos. Porque juntas somos más fuertes. Y porque para defender la educación pública, la lucha es el único camino 🔥</p>
+
+            <h3 style="color: #1b5e20;">¿Cómo aportar?</h3>
+            <div class="pasos">
+                <div class="paso">
+                    <div class="numero">①</div>
+                    <p>Pulsa el botón de Revolut.</p>
+                </div>
+                <div class="paso">
+                    <div class="numero">②</div>
+                    <p>Indica la cantidad que quieras aportar.</p>
+                </div>
+                <div class="paso">
+                    <div class="numero">③</div>
+                    <p>Introduce los datos de tu tarjeta. Así de sencillo.</p>
+                </div>
+            </div>
+
+            <div class="btn-container">
+                <a class="btn" href="https://revolut.me/lucaqu4cw" target="_blank" rel="noopener"><i class="fas fa-paper-plane"></i> Aportar con Revolut</a>
+            </div>
+
+            <div class="destacado" style="text-align: center;">
+                <p style="margin: 0; font-size: 1.15rem; color: #1b5e20;">
+                    💚 <strong>Con todas las aportaciones, UMAxlapublica realizará una aportación conjunta</strong> a la caja de resistencia de <strong>Menos Lectivas</strong>. Juntas y juntos, hacemos más fuerte la lucha. 💚
+                </p>
+            </div>
+
+            <p style="text-align: center; font-size: 1.1rem; font-weight: bold; color: #1b5e20; margin-top: 2rem;">
+                💚 ¡Todo nuestro apoyo para las docentes madrileñas en lucha! 💚
+            </p>
+
+            <h3 style="color: #1b5e20; text-align: center; margin-top: 2.5rem;">Así se lucha en Madrid ✊</h3>
+            <div class="galeria">
+                <img src="madrid1.jpeg" alt="Movilización de la huelga educativa en Madrid">
+                <img src="madrid2.jpeg" alt="Movilización de la huelga educativa en Madrid">
+                <img src="madrid3.jpeg" alt="Movilización de la huelga educativa en Madrid">
+                <img src="madrid4.jpeg" alt="Movilización de la huelga educativa en Madrid">
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p><strong>UMA x la Pública</strong> | <a href="/">Volver al inicio</a></p>
+    </footer>
+</body>
+</html>
