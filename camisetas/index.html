@@ -11,6 +11,9 @@
     <meta property="og:url" content="https://uma.porlapublica.org/camisetas">
     <meta property="og:type" content="website">
     <style>
+        html {
+            font-size: 120%;
+        }
         body {
             font-family: Arial, sans-serif;
             background: #fff;
@@ -82,7 +85,7 @@
             text-align: center;
         }
         .foto-principal img {
-            max-width: 100%;
+            width: 100%;
             height: auto;
             border-radius: 0.7rem;
             border: 2px solid #1b5e20;
@@ -103,11 +106,67 @@
             border-radius: 0.7rem;
             border: 2px solid #1b5e20;
         }
+        .fotos-secundarias .foto-secundaria img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
         .foto-secundaria p {
             color: #1b5e20;
             font-weight: bold;
             margin-top: 0.8rem;
             font-size: 0.95rem;
+        }
+        .tallas-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .tabla-tallas {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fff;
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        .tabla-tallas th {
+            background: #1b5e20;
+            color: white;
+            padding: 0.6rem;
+        }
+        .tabla-tallas td {
+            padding: 0.5rem;
+            text-align: center;
+            border-bottom: 1px solid #c8e6c9;
+        }
+        .tabla-tallas tr:nth-child(even) td {
+            background: #f1f8e9;
+        }
+        .regalos {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .regalos figure {
+            margin: 0;
+            text-align: center;
+        }
+        .regalos img {
+            display: block;
+            width: 240px;
+            height: 240px;
+            object-fit: cover;
+            border-radius: 0.7rem;
+            border: 2px solid #1b5e20;
+        }
+        .regalos figcaption {
+            color: #1b5e20;
+            font-weight: bold;
+            margin-top: 0.5rem;
         }
         .btn {
             display: inline-block;
@@ -152,6 +211,9 @@
             .fotos-secundarias {
                 grid-template-columns: 1fr;
             }
+            .tallas-grid {
+                grid-template-columns: 1fr;
+            }
             .container {
                 padding: 1.5rem 1rem 6rem 1rem;
             }
@@ -188,12 +250,6 @@
 
     <div class="container">
         <div class="card">
-            <h2><i class="fas fa-shirt" style="color: #1b5e20; margin-right: 0.5rem;"></i> Nuevo pedido de Camisetas</h2>
-            
-            <p style="text-align: center; font-size: 1.05rem; font-weight: bold;">
-                Con motivo de los <span style="color: #1b5e20;">Miércoles Verdes</span>, abrimos un nuevo pedido de camisetas de <strong>UMA x la Pública</strong>.
-            </p>
-
             <div style="background-color: rgba(27, 94, 32, 0.12); border-left: 4px solid #ffeb3b; padding: 1.5rem; border-radius: 0.5rem; margin: 1.5rem 0; text-align: center;">
                 <p style="font-size: 1rem; line-height: 1.7; margin: 0; color: #1b5e20;">
                     <strong>💚 Apoya la educación pública</strong><br>
@@ -225,35 +281,68 @@
             <div class="fotos-container">
                 <div class="foto-principal">
                     <h3 style="color: #1b5e20; margin-top: 0;">Camisetas en acción</h3>
-                    <img src="../Camisetas/CamisetasGrupo.jpeg" alt="Grupo de personas con camisetas de UMA x la Pública">
+                    <div class="fotos-secundarias">
+                        <div class="foto-secundaria">
+                            <img src="CamisetasGrupo2.jpg" alt="Grupo de personas con camisetas de UMA x la Pública">
+                        </div>
+                        <div class="foto-secundaria">
+                            <img src="CamisetasGrupo.jpeg" alt="Grupo de personas con camisetas de UMA x la Pública">
+                        </div>
+                    </div>
                 </div>
 
-                <div class="fotos-secundarias">
-                    <div class="foto-secundaria">
-                        <img src="../Camisetas/CamisetaDelantero.jpeg" alt="Camiseta - Mensaje delantero">
-                        <p>Mensaje delantero<br><span style="font-size: 0.85rem; font-weight: normal;">"Universidad Pública"</span></p>
-                    </div>
-                    <div class="foto-secundaria">
-                        <img src="../Camisetas/CamisetaTrasero.jpeg" alt="Camiseta - Mensaje trasero">
-                        <p>Mensaje trasero<br><span style="font-size: 0.85rem; font-weight: normal;">"La UMA no se vende, la UMA se defiende"</span></p>
-                    </div>
+                <div class="foto-secundaria" style="max-width: 400px; margin: 0 auto;">
+                    <img src="CamisetaDelantero.jpeg" alt="Camiseta - Mensaje delantero">
+                    <p>Mensaje delantero<br><span style="font-size: 0.85rem; font-weight: normal;">"Universidad Pública"</span></p>
                 </div>
             </div>
 
-            <div style="background-color: rgba(27, 94, 32, 0.08); padding: 1.2rem; border-radius: 0.5rem; margin: 2rem 0 1.5rem 0;">
-                <h3 style="color: #1b5e20; margin-top: 0;"><i class="fas fa-tag" style="margin-right: 0.5rem;"></i> Precios disponibles:</h3>
-                <p style="margin: 0.8rem 0; padding-bottom: 0.8rem; border-bottom: 1px solid rgba(27, 94, 32, 0.3);">
+            <div style="margin: 2rem 0;">
+                <h3 style="color: #1b5e20; text-align: center; margin-top: 0;"><i class="fas fa-ruler" style="margin-right: 0.5rem;"></i> Tallas (modelo unisex)</h3>
+                <div class="tallas-grid">
+                    <div style="text-align: center;">
+                        <img src="medidas.jpeg" alt="Cómo medir la camiseta: ancho (A) y largo (B)" style="max-width: 100%; height: auto; border-radius: 0.7rem; border: 2px solid #1b5e20;">
+                    </div>
+                    <table class="tabla-tallas">
+                        <thead>
+                            <tr>
+                                <th>Talla</th>
+                                <th>Ancho (A)</th>
+                                <th>Largo (B)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>S</td><td>49 cm</td><td>69 cm</td></tr>
+                            <tr><td>M</td><td>52 cm</td><td>71 cm</td></tr>
+                            <tr><td>L</td><td>55 cm</td><td>73 cm</td></tr>
+                            <tr><td>XL</td><td>58 cm</td><td>75 cm</td></tr>
+                            <tr><td>2XL</td><td>62 cm</td><td>77 cm</td></tr>
+                            <tr><td>3XL</td><td>66 cm</td><td>79 cm</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div style="background-color: rgba(27, 94, 32, 0.08); padding: 1.2rem; border-radius: 0.5rem; margin: 2rem 0 1.5rem 0; text-align: center;">
+                <h3 style="color: #1b5e20; margin-top: 0;"><i class="fas fa-tag" style="margin-right: 0.5rem;"></i> Precio:</h3>
+                <p style="margin: 0.8rem 0;">
                     <span class="precio">💚 Camiseta con mensaje delantero</span><br>
                     <span style="color: #555;">(Universidad Pública)</span><br>
-                    <span style="font-size: 1.3rem; font-weight: bold; color: #1b5e20;">12 €</span><br>
-                    <span style="font-size: 0.9rem; color: #1b5e20; font-style: italic; display: block; margin-top: 0.5rem;">Lleva el mensaje de la defensa de lo público contigo</span>
+                    <span style="font-size: 1.3rem; font-weight: bold; color: #1b5e20;">15 €</span>
                 </p>
-                <p style="margin: 1rem 0 0 0; padding-top: 0.8rem;">
-                    <span class="precio">💚 Camiseta con doble mensaje</span><br>
-                    <span style="color: #555;">(Universidad Pública + La UMA no se vende, La UMA se defiende)</span><br>
-                    <span style="font-size: 1.3rem; font-weight: bold; color: #1b5e20;">15 €</span><br>
-                    <span style="font-size: 0.9rem; color: #1b5e20; font-style: italic; display: block; margin-top: 0.5rem;">El grito de toda la comunidad universitaria en tu espalda</span>
+                <p style="margin: 0.8rem 0 0 0; font-size: 1rem; color: #1b5e20;">
+                    <i class="fas fa-gift" style="margin-right: 0.3rem;"></i> <strong>De regalo:</strong> una chapa y una pulsera de la Universidad Pública
                 </p>
+                <div class="regalos">
+                    <figure>
+                        <img src="chapa.jpg" alt="Chapa UMA x la Pública">
+                        <figcaption>Chapa</figcaption>
+                    </figure>
+                    <figure>
+                        <img src="pulsera.jpeg" alt="Pulsera Universidad Pública">
+                        <figcaption>Pulsera</figcaption>
+                    </figure>
+                </div>
             </div>
 
         </div>

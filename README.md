@@ -4,7 +4,7 @@ Página web de la coordinadora UMA por la pública
 ## Estructura
 
 - `*.html` – páginas del sitio (`index`, `argumentos`, `datos`, `newsletter1-5`, ...)
-- `11N/`, `Camisetas/`, `paella/`, `recortes/` – páginas con sus propios recursos
+- `11N/`, `camisetas/`, `paella/`, `recortes/` – páginas con sus propios recursos
 - `imagenes/`
   - `logos/` – logos de UMA x la Pública; `logos/colectivos/` – logos de colectivos y sindicatos
   - `fotos/` – fotos de movilizaciones, una subcarpeta por acto (`15M`, `17S`, ...)
