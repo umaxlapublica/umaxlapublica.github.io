@@ -186,6 +186,58 @@
             margin: 0.5rem 0 0 0;
             font-size: 0.95rem;
         }
+        .contador {
+            background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem 2.2rem 1rem;
+            border-bottom: 6px solid #ffeb3b;
+        }
+        .contador .etiqueta {
+            font-size: 1.5rem;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .contador .cifra {
+            font-size: 5.5rem;
+            font-weight: bold;
+            color: #ffeb3b;
+            line-height: 1.1;
+            text-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+            margin: 0.4rem 0;
+        }
+        .contador .subetiqueta {
+            font-size: 1.3rem;
+            font-weight: bold;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .contador .aviso {
+            font-size: 0.95rem;
+            margin-top: 0.8rem;
+            color: #c8e6c9;
+        }
+        @media (max-width: 600px) {
+            .contador .cifra { font-size: 3.6rem; }
+            .contador .etiqueta, .contador .subetiqueta { font-size: 1.05rem; }
+        }
+        .datos-transferencia {
+            background: white;
+            border: 1.5px dashed #1b5e20;
+            border-radius: 0.5rem;
+            padding: 1rem 1.2rem;
+            margin: 1.5rem 0;
+        }
+        .datos-transferencia p {
+            margin: 0.5rem 0;
+        }
+        .datos-transferencia .valor {
+            font-family: monospace;
+            font-weight: bold;
+            color: #1b5e20;
+            word-break: break-all;
+        }
         @media (max-width: 768px) {
             .titulo-principal {
                 font-size: 1.9rem;
@@ -223,6 +275,13 @@
             <a href="/">← Volver al inicio</a>
         </p>
     </header>
+
+    <div class="contador">
+        <div class="etiqueta">Llevamos</div>
+        <div class="cifra"><span id="recaudado">0</span> €</div>
+        <div class="subetiqueta">aportados a las cajas de resistencia de Madrid</div>
+        <div class="aviso">La cifra se actualiza a medida que recibimos los justificantes de las transferencias.</div>
+    </div>
 
     <div class="container">
         <div class="card">
@@ -270,29 +329,24 @@
             <div class="pasos">
                 <div class="paso">
                     <div class="numero">①</div>
-                    <p>Pulsa el botón de Revolut.</p>
+                    <p>Haz una transferencia por la cantidad que quieras aportar a la cuenta indicada abajo.</p>
                 </div>
                 <div class="paso">
                     <div class="numero">②</div>
-                    <p>Indica la cantidad que quieras aportar.</p>
+                    <p>En el concepto escribe: <strong>UMAxlapublica con Madrid</strong>.</p>
                 </div>
                 <div class="paso">
                     <div class="numero">③</div>
-                    <p>Introduce los datos de tu tarjeta. Así de sencillo.</p>
+                    <p>Envía el justificante de la transferencia a <strong>umaxlapublica@gmail.com</strong>.</p>
                 </div>
             </div>
 
-            <div class="btn-container">
-                <a class="btn" href="https://revolut.me/lucaqu4cw" target="_blank" rel="noopener"><i class="fas fa-paper-plane"></i> Aportar con Revolut</a>
-            </div>
+            <p class="nota" style="font-style: normal; font-weight: bold;">⚠️ Importante: tu aportación se sumará al contador cuando recibamos el justificante en umaxlapublica@gmail.com. Sin justificante no podremos contabilizarla, así que no olvides enviarlo. Iremos actualizando la cantidad del contador conforme nos lleguen.</p>
 
-            <div class="destacado" style="text-align: center;">
-                <p style="margin: 0; font-size: 1.15rem; color: #1b5e20;">
-                    💚 <strong>Con todas las aportaciones, UMAxlapublica realizará una aportación conjunta</strong> a la caja de resistencia de <strong>Menos Lectivas</strong>. Juntas y juntos, hacemos más fuerte la lucha. 💚
-                </p>
-                <p style="margin: 1rem 0 0 0; font-size: 1.15rem; color: #1b5e20;">
-                    📅 <strong>La fecha límite para aportar es el 22 de diciembre</strong>, y el <strong>23 de diciembre</strong> haremos un envío conjunto de todo lo recaudado.
-                </p>
+            <div class="datos-transferencia">
+                <p>Cuenta de la caja de resistencia: <span class="valor">ES12 3456 7890 1234 5678 9012</span></p>
+                <p>Concepto: <span class="valor">UMAxlapublica con Madrid</span></p>
+                <p>Justificante a: <a class="valor" href="mailto:umaxlapublica@gmail.com">umaxlapublica@gmail.com</a></p>
             </div>
 
             <p style="text-align: center; font-size: 1.1rem; font-weight: bold; color: #1b5e20; margin-top: 2rem;">
@@ -308,6 +362,12 @@
             </div>
         </div>
     </div>
+
+    <script>
+        // Actualizar a mano con el total donado (en euros)
+        const RECAUDADO = 0;
+        document.getElementById('recaudado').textContent = RECAUDADO.toLocaleString('es-ES');
+    </script>
 
     <footer>
         <p><strong>UMA x la Pública</strong> | <a href="/">Volver al inicio</a></p>
