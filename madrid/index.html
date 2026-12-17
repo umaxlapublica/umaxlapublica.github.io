@@ -218,7 +218,37 @@
             margin-top: 0.8rem;
             color: #c8e6c9;
         }
+        .contador .objetivo {
+            max-width: 800px;
+            margin: 1.5rem auto 0 auto;
+        }
+        .contador .objetivo-texto {
+            font-size: 2.2rem;
+        }
+        .contador .barra {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 999px;
+            height: 1.6rem;
+            overflow: hidden;
+            margin: 0.8rem 0;
+        }
+        .contador .barra-relleno {
+            background: #ffeb3b;
+            height: 100%;
+            width: 0;
+            border-radius: 999px;
+        }
+        .contador .objetivo-fecha {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-top: 0.4rem;
+        }
+        .contador .objetivo-fecha strong {
+            color: #ffeb3b;
+        }
         @media (max-width: 600px) {
+            .contador .objetivo-texto { font-size: 1.5rem; }
+            .contador .objetivo-fecha { font-size: 1.3rem; }
             .contador .cifra { font-size: 3.6rem; }
             .contador .etiqueta, .contador .subetiqueta { font-size: 1.05rem; }
         }
@@ -280,6 +310,13 @@
         <div class="etiqueta">Llevamos</div>
         <div class="cifra"><span id="recaudado">0</span> €</div>
         <div class="subetiqueta">aportados a las cajas de resistencia de Madrid</div>
+        <div class="objetivo">
+            <div class="objetivo-texto">🎯 Objetivo: <strong>1.000 €</strong> · <strong><span id="porcentaje">0</span>%</strong> conseguido</div>
+            <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra">
+                <div class="barra-relleno" id="barra-relleno"></div>
+            </div>
+            <div class="objetivo-fecha">¡Queremos conseguir el máximo de aportaciones hasta el <strong>23 de diciembre</strong>!</div>
+        </div>
         <div class="aviso">La cifra se actualiza a medida que recibimos los justificantes de las transferencias.</div>
     </div>
 
@@ -376,7 +413,13 @@
     <script>
         // Actualizar a mano con el total donado (en euros)
         const RECAUDADO = 0;
+        const OBJETIVO = 1000;
         document.getElementById('recaudado').textContent = RECAUDADO.toLocaleString('es-ES');
+
+        const porcentaje = Math.round(RECAUDADO / OBJETIVO * 100);
+        document.getElementById('porcentaje').textContent = porcentaje;
+        document.getElementById('barra').setAttribute('aria-valuenow', Math.min(porcentaje, 100));
+        document.getElementById('barra-relleno').style.width = Math.min(porcentaje, 100) + '%';
     </script>
 
     <footer>
