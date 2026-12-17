@@ -441,15 +441,34 @@
     </div>
 
     <script>
-        // Actualizar a mano con el total donado (en euros)
-        const RECAUDADO = 120;
+        // El total sale de sumar los importes de aportaciones.txt (uno por línea)
         const OBJETIVO = 1000;
-        document.getElementById('recaudado').textContent = RECAUDADO.toLocaleString('es-ES');
 
-        const porcentaje = Math.round(RECAUDADO / OBJETIVO * 100);
-        document.getElementById('porcentaje').textContent = porcentaje;
-        document.getElementById('barra').setAttribute('aria-valuenow', Math.min(porcentaje, 100));
-        document.getElementById('barra-relleno').style.width = Math.min(porcentaje, 100) + '%';
+        function mostrarTotal(total) {
+            document.getElementById('recaudado').textContent = total.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+            const porcentaje = Math.round(total / OBJETIVO * 100);
+            document.getElementById('porcentaje').textContent = porcentaje;
+            document.getElementById('barra').setAttribute('aria-valuenow', Math.min(porcentaje, 100));
+            document.getElementById('barra-relleno').style.width = Math.min(porcentaje, 100) + '%';
+        }
+
+        function sumarAportaciones(texto) {
+            return texto.split('\n').reduce(function (suma, linea) {
+                const importe = linea.trim().startsWith('#') ? null : linea.match(/\d+(?:[.,]\d+)?/);
+                return importe ? suma + parseFloat(importe[0].replace(',', '.')) : suma;
+            }, 0);
+        }
+
+        fetch('aportaciones.txt?t=' + Date.now())
+            .then(function (respuesta) {
+                if (!respuesta.ok) throw new Error(respuesta.status);
+                return respuesta.text();
+            })
+            .then(function (texto) { mostrarTotal(sumarAportaciones(texto)); })
+            .catch(function () {
+                document.getElementById('recaudado').textContent = '—';
+                document.getElementById('porcentaje').textContent = '—';
+            });
 
         document.querySelectorAll('.btn-copiar').forEach(function (btn) {
             btn.addEventListener('click', function () {

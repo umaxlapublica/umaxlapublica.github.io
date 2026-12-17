@@ -1,0 +1,5 @@
+# Aportaciones recibidas (en euros). Una por línea; la web las suma sola.
+# Se puede añadir texto detrás del importe (p. ej. "50 Ana"). Las líneas que empiezan por # se ignoran.
+# Decimales con coma o punto: 12,50
+120
+100
