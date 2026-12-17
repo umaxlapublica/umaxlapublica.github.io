@@ -246,7 +246,21 @@
         .contador .objetivo-fecha strong {
             color: #ffeb3b;
         }
+        .contador .llamada {
+            font-size: 2.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.03em;
+            line-height: 1.15;
+            color: #1b5e20;
+            background: #ffeb3b;
+            border-radius: 0.6rem;
+            max-width: 800px;
+            margin: 1.5rem auto 0 auto;
+            padding: 0.8rem 1rem;
+        }
         @media (max-width: 600px) {
+            .contador .llamada { font-size: 1.7rem; }
             .contador .objetivo-texto { font-size: 1.5rem; }
             .contador .objetivo-fecha { font-size: 1.3rem; }
             .contador .aviso { font-size: 1.1rem; }
@@ -333,6 +347,7 @@
             <div class="objetivo-fecha">¡Queremos conseguir el máximo de aportaciones hasta el <strong>23 de diciembre</strong>!</div>
         </div>
         <div class="aviso">La cifra se actualiza a medida que recibimos los justificantes de las transferencias.</div>
+        <div class="llamada">Súmate y aporta<br>un día de salario</div>
     </div>
 
     <div class="container">
@@ -427,7 +442,7 @@
 
     <script>
         // Actualizar a mano con el total donado (en euros)
-        const RECAUDADO = 0;
+        const RECAUDADO = 120;
         const OBJETIVO = 1000;
         document.getElementById('recaudado').textContent = RECAUDADO.toLocaleString('es-ES');
 
