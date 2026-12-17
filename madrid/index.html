@@ -269,6 +269,20 @@
             color: #1b5e20;
             word-break: break-all;
         }
+        .btn-copiar {
+            background: #1b5e20;
+            color: white;
+            border: none;
+            border-radius: 0.4rem;
+            padding: 0.3rem 0.7rem;
+            margin-left: 0.4rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-copiar:hover {
+            background: #2e7d32;
+        }
         @media (max-width: 768px) {
             .titulo-principal {
                 font-size: 1.9rem;
@@ -383,16 +397,16 @@
 
             <div class="datos-transferencia">
                 <p><strong>🏫 Caja de resistencia de Menos Lectivas</strong></p>
-                <p>IBAN: <span class="valor">ES29 1550 0001 2300 2562 0220</span></p>
-                <p>Titular: <span class="valor">Asociación de Docentes por la Educación Pública en Madrid</span></p>
-                <p>Asunto: <span class="valor">DONACIÓN UMAXLAPUBICA</span></p>
+                <p>IBAN: <span class="valor">ES29 1550 0001 2300 2562 0220</span> <button type="button" class="btn-copiar" data-copiar="ES29 1550 0001 2300 2562 0220" aria-label="Copiar IBAN"><i class="fas fa-copy"></i></button></p>
+                <p>Titular: <span class="valor">Asociación de Docentes por la Educación Pública en Madrid</span> <button type="button" class="btn-copiar" data-copiar="Asociación de Docentes por la Educación Pública en Madrid" aria-label="Copiar titular"><i class="fas fa-copy"></i></button></p>
+                <p>Asunto: <span class="valor">DONACIÓN UMAXLAPUBICA</span> <button type="button" class="btn-copiar" data-copiar="DONACIÓN UMAXLAPUBICA" aria-label="Copiar asunto"><i class="fas fa-copy"></i></button></p>
             </div>
 
             <div class="datos-transferencia">
                 <p><strong>🤝 Caja de resistencia de CCOO</strong></p>
-                <p>IBAN: <span class="valor">ES59 2100 5731 7302 0060 8513</span></p>
-                <p>Titular: <span class="valor">FEDERACIÓN ENSEÑANZA CC.OO.</span></p>
-                <p>Concepto: <span class="valor">DONACIÓN UMAXLAPUBLICA</span></p>
+                <p>IBAN: <span class="valor">ES59 2100 5731 7302 0060 8513</span> <button type="button" class="btn-copiar" data-copiar="ES59 2100 5731 7302 0060 8513" aria-label="Copiar IBAN"><i class="fas fa-copy"></i></button></p>
+                <p>Titular: <span class="valor">FEDERACIÓN ENSEÑANZA CC.OO.</span> <button type="button" class="btn-copiar" data-copiar="FEDERACIÓN ENSEÑANZA CC.OO." aria-label="Copiar titular"><i class="fas fa-copy"></i></button></p>
+                <p>Concepto: <span class="valor">DONACIÓN UMAXLAPUBLICA</span> <button type="button" class="btn-copiar" data-copiar="DONACIÓN UMAXLAPUBLICA" aria-label="Copiar concepto"><i class="fas fa-copy"></i></button></p>
             </div>
 
             <p style="text-align: center;">Justificante a: <a class="valor" href="mailto:umaxlapublica@gmail.com">umaxlapublica@gmail.com</a></p>
@@ -421,6 +435,36 @@
         document.getElementById('porcentaje').textContent = porcentaje;
         document.getElementById('barra').setAttribute('aria-valuenow', Math.min(porcentaje, 100));
         document.getElementById('barra-relleno').style.width = Math.min(porcentaje, 100) + '%';
+
+        document.querySelectorAll('.btn-copiar').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                const texto = btn.dataset.copiar;
+                const etiqueta = btn.querySelector('.btn-copiar-texto');
+                const icono = btn.querySelector('i');
+
+                function avisar(ok) {
+                    if (etiqueta) etiqueta.textContent = ok ? '¡Copiado!' : 'Cópialo a mano';
+                    icono.className = ok ? 'fas fa-check' : 'fas fa-times';
+                    setTimeout(function () {
+                        if (etiqueta) etiqueta.textContent = 'Copiar';
+                        icono.className = 'fas fa-copy';
+                    }, 2000);
+                }
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    navigator.clipboard.writeText(texto).then(function () { avisar(true); }, function () { avisar(false); });
+                } else {
+                    const area = document.createElement('textarea');
+                    area.value = texto;
+                    document.body.appendChild(area);
+                    area.select();
+                    let ok = false;
+                    try { ok = document.execCommand('copy'); } catch (e) {}
+                    document.body.removeChild(area);
+                    avisar(ok);
+                }
+            });
+        });
     </script>
 
     <footer>
