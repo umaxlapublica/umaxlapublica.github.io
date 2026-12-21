@@ -354,9 +354,9 @@
     <div class="contador">
         <div class="etiqueta">Llevamos</div>
         <div class="cifra"><span id="recaudado">0</span> €</div>
-        <div class="subetiqueta">aportados a las cajas de resistencia de Madrid</div>
+        <div class="subetiqueta">aportados a las cajas de resistencia de Madrid<br>en <span id="num-aportaciones">0</span> aportaciones</div>
         <div class="objetivo">
-            <div class="objetivo-texto">🎯 Objetivo 3: <strong>3.000 €</strong> · <strong><span id="porcentaje">0</span>%</strong> conseguido</div>
+            <div class="objetivo-texto">🎯 Objetivo 4: <strong>4.000 €</strong> · <strong><span id="porcentaje">0</span>%</strong> conseguido</div>
             <div class="barra" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="barra">
                 <div class="barra-relleno" id="barra-relleno"></div>
             </div>
@@ -459,10 +459,11 @@
 
     <script>
         // El total sale de sumar los importes de aportaciones.txt (uno por línea)
-        const OBJETIVO = 3000;
+        const OBJETIVO = 4000;
 
-        function mostrarTotal(total) {
+        function mostrarTotal(total, cantidad) {
             document.getElementById('recaudado').textContent = total.toLocaleString('es-ES', { maximumFractionDigits: 2 });
+            document.getElementById('num-aportaciones').textContent = cantidad;
             const porcentaje = Math.round(total / OBJETIVO * 100);
             document.getElementById('porcentaje').textContent = porcentaje;
             document.getElementById('barra').setAttribute('aria-valuenow', Math.min(porcentaje, 100));
@@ -470,10 +471,11 @@
         }
 
         function sumarAportaciones(texto) {
-            return texto.split('\n').reduce(function (suma, linea) {
+            return texto.split('\n').reduce(function (acum, linea) {
                 const importe = linea.trim().startsWith('#') ? null : linea.match(/\d+(?:[.,]\d+)?/);
-                return importe ? suma + parseFloat(importe[0].replace(',', '.')) : suma;
-            }, 0);
+                if (!importe) return acum;
+                return { total: acum.total + parseFloat(importe[0].replace(',', '.')), cantidad: acum.cantidad + 1 };
+            }, { total: 0, cantidad: 0 });
         }
 
         fetch('aportaciones.txt?t=' + Date.now())
@@ -481,9 +483,13 @@
                 if (!respuesta.ok) throw new Error(respuesta.status);
                 return respuesta.text();
             })
-            .then(function (texto) { mostrarTotal(sumarAportaciones(texto)); })
+            .then(function (texto) {
+                const resumen = sumarAportaciones(texto);
+                mostrarTotal(resumen.total, resumen.cantidad);
+            })
             .catch(function () {
                 document.getElementById('recaudado').textContent = '—';
+                document.getElementById('num-aportaciones').textContent = '—';
                 document.getElementById('porcentaje').textContent = '—';
             });
 
